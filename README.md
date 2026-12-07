@@ -37,3 +37,7 @@ BASE_URL=http://localhost:5000 python -m pytest tests -v
 - `BASE_URL` defaults to `http://localhost:5000`. The session waits for `/languages` to return `200` (up to `READY_TIMEOUT` seconds, default 900).
 - `LT_CHAR_LIMIT` (default `500`) and `LT_REQ_LIMIT` (default `10`) must match the instance settings.
 - The 429 test exhausts the per-minute quota, so wait ~60 seconds before running the suite again.
+
+## Architecture
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the production brief (Kubernetes risks, testability, CI/CD, troubleshooting) and [docs/execution-proof.txt](docs/execution-proof.txt) for the test run against a live instance.
