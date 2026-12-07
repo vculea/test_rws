@@ -24,3 +24,16 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:5000/languages
 ```
 
 Stop it with `docker compose down` (or `docker rm -f lt` if started with `docker run`).
+
+## Tests
+
+Black-box API tests (pytest + requests + jsonschema) live in `tests/`. They check status codes and the response schema, not translated text.
+
+```sh
+pip install -r requirements-test.txt
+BASE_URL=http://localhost:5000 python -m pytest tests -v
+```
+
+- `BASE_URL` defaults to `http://localhost:5000`. The session waits for `/languages` to return `200` (up to `READY_TIMEOUT` seconds, default 900).
+- `LT_CHAR_LIMIT` (default `500`) and `LT_REQ_LIMIT` (default `10`) must match the instance settings.
+- The 429 test exhausts the per-minute quota, so wait ~60 seconds before running the suite again.
