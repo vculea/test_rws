@@ -1,0 +1,11 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate
+    container_name: lt
+    ports:
+      - "5000:5000"
+    environment:
+      LT_LOAD_ONLY: en,es,fr
+      LT_CHAR_LIMIT: "500"
+      LT_REQ_LIMIT: "10"
+    restart: unless-stopped
